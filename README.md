@@ -102,10 +102,6 @@ python scripts/print_metrics_table.py
 
 See also `data/metrics/METRICS.md`.
 
-## Demo recording
-
-Command reference: [DEMO_VIDEO.md](DEMO_VIDEO.md).
-
 ## Environment variables
 
 See `.env.example`: `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `EMBEDDING_MODEL`, `TOP_K`, `EMBEDDING_LOCAL_ONLY`.
