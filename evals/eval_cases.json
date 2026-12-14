@@ -216,7 +216,7 @@
   },
   {
     "id": "sev2_definition",
-    "question": "Define SEV2 incidents.",
+    "question": "How is SEV2 defined for user impact in incident severity levels?",
     "user_role": "intern",
     "expected_doc_ids": ["eng_incident_sev"],
     "expect_refusal": false,
