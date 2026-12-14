@@ -1,0 +1,11 @@
+{
+  "doc_id": "hr_parental_leave",
+  "title": "Parental Leave Policy",
+  "department": "hr",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

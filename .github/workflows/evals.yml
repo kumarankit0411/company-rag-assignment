@@ -1,0 +1,35 @@
+name: RAG Eval Suite
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build dataset
+        run: python scripts/bootstrap_dataset.py
+
+      - name: Ingest documents
+        run: python rag_pipeline.py --reset
+
+      - name: Run eval suite
+        env:
+          # Optional: add OPENROUTER_API_KEY in repo Settings → Secrets for live LLM + answer metrics.
+          # Without it, CI still enforces retrieval, permission leaks, and mock-path checks.
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EMBEDDING_LOCAL_ONLY: "false"
+        run: python evals/run_evals.py --quiet

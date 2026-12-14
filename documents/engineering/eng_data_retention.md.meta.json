@@ -1,0 +1,11 @@
+{
+  "doc_id": "eng_data_retention",
+  "title": "Data Retention Specification",
+  "department": "engineering",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "legal",
+    "executive"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "doc_id": "hr_onboarding_checklist",
+  "title": "Onboarding Checklist",
+  "department": "hr",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

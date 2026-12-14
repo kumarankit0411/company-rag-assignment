@@ -1,0 +1,12 @@
+{
+  "doc_id": "finance_expense_policy",
+  "title": "Corporate Card Policy",
+  "department": "finance",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "finance",
+    "executive"
+  ]
+}

@@ -1,0 +1,18 @@
+Legacy Monolith Decommission Plan
+================================
+
+Overview
+--------
+The billing monolith (codename "LedgerStone") will be retired after traffic moves to billing-v2 microservices. This document tracks engineering milestones and risk mitigations.
+
+Timeline
+--------
+Decommission target date: Q2 next year. Traffic cutover uses canary at 5% increments with automatic rollback if error budget burn exceeds 2% in a one-hour window. Final 5% cohort includes largest enterprise tenants migrated last after soak period.
+
+Dependencies
+------------
+Requires completion of dual-write reconciliation, parity tests on invoices and tax lines, and sign-off from Finance Operations. On-call runbook updated for billing-v2 only before final cutover.
+
+Rollback
+--------
+Rollback window remains open for 30 days after 100% traffic. Keep read-only monolith replicas for audit queries until Finance confirms regulatory retention satisfied.

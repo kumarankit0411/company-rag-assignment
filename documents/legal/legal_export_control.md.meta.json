@@ -1,0 +1,10 @@
+{
+  "doc_id": "legal_export_control",
+  "title": "Export Control Compliance",
+  "department": "legal",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "legal",
+    "executive"
+  ]
+}

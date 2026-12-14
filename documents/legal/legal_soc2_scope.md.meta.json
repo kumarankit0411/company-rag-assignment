@@ -1,0 +1,11 @@
+{
+  "doc_id": "legal_soc2_scope",
+  "title": "SOC 2 Scope Memo",
+  "department": "legal",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "legal",
+    "executive",
+    "finance"
+  ]
+}

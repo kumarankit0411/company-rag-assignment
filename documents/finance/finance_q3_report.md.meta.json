@@ -1,0 +1,10 @@
+{
+  "doc_id": "finance_q3_report",
+  "title": "Q3 Financial Summary",
+  "department": "finance",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "finance",
+    "executive"
+  ]
+}

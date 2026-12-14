@@ -1,0 +1,10 @@
+{
+  "doc_id": "finance_tax_calendar",
+  "title": "Tax Filing Calendar",
+  "department": "finance",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "finance",
+    "executive"
+  ]
+}
