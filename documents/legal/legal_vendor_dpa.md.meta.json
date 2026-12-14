@@ -1,0 +1,10 @@
+{
+  "doc_id": "legal_vendor_dpa",
+  "title": "Vendor DPA Requirements",
+  "department": "legal",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "legal",
+    "executive"
+  ]
+}

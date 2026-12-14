@@ -1,0 +1,10 @@
+{
+  "doc_id": "finance_wire_policy",
+  "title": "Wire Transfer Policy",
+  "department": "finance",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "finance",
+    "executive"
+  ]
+}

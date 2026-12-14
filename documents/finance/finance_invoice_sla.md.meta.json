@@ -1,0 +1,11 @@
+{
+  "doc_id": "finance_invoice_sla",
+  "title": "Invoice Processing SLA",
+  "department": "finance",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "finance",
+    "executive"
+  ]
+}

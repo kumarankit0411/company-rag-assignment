@@ -1,0 +1,12 @@
+{
+  "doc_id": "hr_intern_handbook",
+  "title": "Intern Handbook",
+  "department": "hr",
+  "sensitivity": "public",
+  "allowed_roles": [
+    "intern",
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

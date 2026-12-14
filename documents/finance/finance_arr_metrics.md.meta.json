@@ -1,0 +1,10 @@
+{
+  "doc_id": "finance_arr_metrics",
+  "title": "ARR Metrics Dashboard Notes",
+  "department": "finance",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "finance",
+    "executive"
+  ]
+}

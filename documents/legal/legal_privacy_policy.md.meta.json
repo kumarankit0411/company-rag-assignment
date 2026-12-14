@@ -1,0 +1,13 @@
+{
+  "doc_id": "legal_privacy_policy",
+  "title": "Customer Privacy Policy Summary",
+  "department": "legal",
+  "sensitivity": "public",
+  "allowed_roles": [
+    "intern",
+    "employee",
+    "manager",
+    "legal",
+    "executive"
+  ]
+}

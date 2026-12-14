@@ -1,0 +1,12 @@
+{
+  "doc_id": "hr_pto_policy",
+  "title": "Paid Time Off Policy",
+  "department": "hr",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "intern",
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

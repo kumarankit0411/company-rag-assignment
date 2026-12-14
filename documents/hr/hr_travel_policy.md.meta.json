@@ -1,0 +1,12 @@
+{
+  "doc_id": "hr_travel_policy",
+  "title": "Travel and Expense Policy",
+  "department": "hr",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "finance",
+    "executive"
+  ]
+}

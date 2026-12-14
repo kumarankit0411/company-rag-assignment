@@ -1,0 +1,10 @@
+{
+  "doc_id": "finance_budget_2025",
+  "title": "FY2025 Budget Overview",
+  "department": "finance",
+  "sensitivity": "confidential",
+  "allowed_roles": [
+    "finance",
+    "executive"
+  ]
+}

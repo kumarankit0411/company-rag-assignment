@@ -1,0 +1,11 @@
+{
+  "doc_id": "hr_benefits_overview",
+  "title": "Benefits Overview",
+  "department": "hr",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

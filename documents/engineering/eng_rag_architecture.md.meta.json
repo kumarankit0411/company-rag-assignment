@@ -1,0 +1,11 @@
+{
+  "doc_id": "eng_rag_architecture",
+  "title": "Internal RAG Platform Notes",
+  "department": "engineering",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

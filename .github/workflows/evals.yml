@@ -1,0 +1,38 @@
+name: RAG Eval Suite
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENROUTER_MODEL: openai/gpt-4o-mini
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      TOP_K: "5"
+      EMBEDDING_LOCAL_ONLY: "false"
+      HF_HUB_OFFLINE: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build dataset
+        run: python scripts/bootstrap_dataset.py
+
+      - name: Ingest documents
+        run: python rag_pipeline.py --reset
+
+      - name: Run eval suite
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python evals/run_evals.py --quiet

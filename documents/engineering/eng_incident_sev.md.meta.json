@@ -1,0 +1,12 @@
+{
+  "doc_id": "eng_incident_sev",
+  "title": "Incident Severity Definitions",
+  "department": "engineering",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "intern",
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

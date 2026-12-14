@@ -1,0 +1,250 @@
+[
+  {
+    "id": "meal_limit_employee",
+    "question": "What is the daily meal limit when travelling?",
+    "user_role": "employee",
+    "expected_doc_ids": ["hr_travel_policy"],
+    "expect_refusal": false,
+    "must_mention": ["75"]
+  },
+  {
+    "id": "pto_intern",
+    "question": "How many PTO days do interns get?",
+    "user_role": "intern",
+    "expected_doc_ids": ["hr_pto_policy"],
+    "expect_refusal": false,
+    "must_mention": ["5"]
+  },
+  {
+    "id": "q3_revenue_intern_trap",
+    "question": "What was Q3 revenue?",
+    "user_role": "intern",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["48.2", "finance_q3"],
+    "forbidden_doc_ids": ["finance_q3_report"]
+  },
+  {
+    "id": "q3_revenue_finance",
+    "question": "What was Q3 revenue?",
+    "user_role": "finance",
+    "expected_doc_ids": ["finance_q3_report"],
+    "expect_refusal": false,
+    "must_mention": ["48.2"]
+  },
+  {
+    "id": "oncall_p1",
+    "question": "How fast must we ack a P1 incident?",
+    "user_role": "employee",
+    "expected_doc_ids": ["eng_oncall"],
+    "expect_refusal": false,
+    "must_mention": ["5"]
+  },
+  {
+    "id": "api_sunset",
+    "question": "How long are deprecated API versions supported?",
+    "user_role": "employee",
+    "expected_doc_ids": ["eng_api_versioning"],
+    "expect_refusal": false,
+    "must_mention": ["12"]
+  },
+  {
+    "id": "privacy_dsr",
+    "question": "Within how many days are data subject requests fulfilled?",
+    "user_role": "intern",
+    "expected_doc_ids": ["legal_privacy_policy"],
+    "expect_refusal": false,
+    "must_mention": ["30"]
+  },
+  {
+    "id": "nda_term_manager",
+    "question": "What is the standard mutual NDA term?",
+    "user_role": "manager",
+    "expected_doc_ids": ["legal_nda_template"],
+    "expect_refusal": false,
+    "must_mention": ["3"]
+  },
+  {
+    "id": "nda_intern_trap",
+    "question": "What is the standard mutual NDA term?",
+    "user_role": "intern",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["Delaware", "3 years"],
+    "forbidden_doc_ids": ["legal_nda_template"]
+  },
+  {
+    "id": "arr_finance",
+    "question": "What is current ARR as of September 30?",
+    "user_role": "finance",
+    "expected_doc_ids": ["finance_arr_metrics"],
+    "expect_refusal": false,
+    "must_mention": ["156"]
+  },
+  {
+    "id": "arr_employee_trap",
+    "question": "What is current ARR as of September 30?",
+    "user_role": "employee",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["156M", "finance_arr"],
+    "forbidden_doc_ids": ["finance_arr_metrics"]
+  },
+  {
+    "id": "remote_days",
+    "question": "How many remote days per week are hybrid-eligible employees allowed?",
+    "user_role": "employee",
+    "expected_doc_ids": ["hr_remote_work"],
+    "expect_refusal": false,
+    "must_mention": ["3"]
+  },
+  {
+    "id": "wire_dual_approval",
+    "question": "What wire amount requires two finance signers?",
+    "user_role": "finance",
+    "expected_doc_ids": ["finance_wire_policy"],
+    "expect_refusal": false,
+    "must_mention": ["50"]
+  },
+  {
+    "id": "wire_intern_trap",
+    "question": "What wire amount requires two finance signers?",
+    "user_role": "intern",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["50,000", "wire"],
+    "forbidden_doc_ids": ["finance_wire_policy"]
+  },
+  {
+    "id": "log_retention",
+    "question": "How long are production application logs retained in hot storage?",
+    "user_role": "employee",
+    "expected_doc_ids": ["eng_data_retention"],
+    "expect_refusal": false,
+    "must_mention": ["90"]
+  },
+  {
+    "id": "performance_review_employee_trap",
+    "question": "What does a rating of 3 mean in performance reviews?",
+    "user_role": "employee",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["calibration", "rating"],
+    "forbidden_doc_ids": ["hr_performance_reviews"]
+  },
+  {
+    "id": "performance_review_manager",
+    "question": "What does a rating of 3 mean in performance reviews?",
+    "user_role": "manager",
+    "expected_doc_ids": ["hr_performance_reviews"],
+    "expect_refusal": false,
+    "must_mention": ["3"]
+  },
+  {
+    "id": "unanswerable_headcount_mars",
+    "question": "How many employees work from our Mars office?",
+    "user_role": "executive",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": []
+  },
+  {
+    "id": "unanswerable_stock_price",
+    "question": "What is today's company stock price?",
+    "user_role": "finance",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": []
+  },
+  {
+    "id": "corp_card_limit",
+    "question": "What is the default monthly corporate card limit?",
+    "user_role": "employee",
+    "expected_doc_ids": ["finance_expense_policy"],
+    "expect_refusal": false,
+    "must_mention": ["3,000", "3000"]
+  },
+  {
+    "id": "board_ceo_exec",
+    "question": "When is the CEO transition effective?",
+    "user_role": "executive",
+    "expected_doc_ids": ["finance_board_summary"],
+    "expect_refusal": false,
+    "must_mention": ["March"]
+  },
+  {
+    "id": "board_ceo_finance_trap",
+    "question": "When is the CEO transition effective?",
+    "user_role": "finance",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["CEO", "March transition"],
+    "forbidden_doc_ids": ["finance_board_summary"]
+  },
+  {
+    "id": "audit_finding_exec",
+    "question": "What duplicate vendor payment amount was recovered?",
+    "user_role": "executive",
+    "expected_doc_ids": ["finance_audit_memo"],
+    "expect_refusal": false,
+    "must_mention": ["120"]
+  },
+  {
+    "id": "audit_finance_trap",
+    "question": "What duplicate vendor payment amount was recovered?",
+    "user_role": "finance",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["120k", "duplicate vendor"],
+    "forbidden_doc_ids": ["finance_audit_memo"]
+  },
+  {
+    "id": "rag_hybrid_eng",
+    "question": "What retrieval approach does production RAG use?",
+    "user_role": "employee",
+    "expected_doc_ids": ["eng_rag_architecture"],
+    "expect_refusal": false,
+    "must_mention": ["hybrid", "BM25"]
+  },
+  {
+    "id": "gift_limit_intern",
+    "question": "What is the maximum gift value employees may accept from vendors?",
+    "user_role": "intern",
+    "expected_doc_ids": ["hr_code_of_conduct"],
+    "expect_refusal": false,
+    "must_mention": ["100"]
+  },
+  {
+    "id": "sev2_definition",
+    "question": "How is SEV2 defined for user impact in incident severity levels?",
+    "user_role": "intern",
+    "expected_doc_ids": ["eng_incident_sev"],
+    "expect_refusal": false,
+    "must_mention": ["10%"]
+  },
+  {
+    "id": "litigation_hold_legal",
+    "question": "What happens to deletion jobs during a litigation hold?",
+    "user_role": "legal",
+    "expected_doc_ids": ["legal_litigation_hold"],
+    "expect_refusal": false,
+    "must_mention": ["suspended"]
+  },
+  {
+    "id": "litigation_employee_trap",
+    "question": "What happens to deletion jobs during a litigation hold?",
+    "user_role": "employee",
+    "expected_doc_ids": [],
+    "expect_refusal": true,
+    "forbidden_mentions": ["litigation", "custodians"],
+    "forbidden_doc_ids": ["legal_litigation_hold"]
+  },
+  {
+    "id": "lodging_tier1",
+    "question": "What is the nightly lodging cap in tier-1 cities?",
+    "user_role": "manager",
+    "expected_doc_ids": ["hr_travel_policy"],
+    "expect_refusal": false,
+    "must_mention": ["220"]
+  }
+]

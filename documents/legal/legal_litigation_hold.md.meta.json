@@ -1,0 +1,10 @@
+{
+  "doc_id": "legal_litigation_hold",
+  "title": "Litigation Hold Procedure",
+  "department": "legal",
+  "sensitivity": "restricted",
+  "allowed_roles": [
+    "legal",
+    "executive"
+  ]
+}

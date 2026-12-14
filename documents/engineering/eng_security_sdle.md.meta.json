@@ -1,0 +1,11 @@
+{
+  "doc_id": "eng_security_sdle",
+  "title": "Secure SDLC Checklist",
+  "department": "engineering",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "employee",
+    "manager",
+    "executive"
+  ]
+}

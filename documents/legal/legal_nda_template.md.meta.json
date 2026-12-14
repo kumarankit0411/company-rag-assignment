@@ -1,0 +1,11 @@
+{
+  "doc_id": "legal_nda_template",
+  "title": "Mutual NDA Summary",
+  "department": "legal",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "manager",
+    "legal",
+    "executive"
+  ]
+}

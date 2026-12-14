@@ -1,0 +1,9 @@
+{
+  "doc_id": "finance_audit_memo",
+  "title": "Internal Audit Memo",
+  "department": "finance",
+  "sensitivity": "restricted",
+  "allowed_roles": [
+    "executive"
+  ]
+}

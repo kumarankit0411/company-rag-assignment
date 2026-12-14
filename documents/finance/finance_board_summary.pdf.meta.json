@@ -1,0 +1,9 @@
+{
+  "doc_id": "finance_board_summary",
+  "title": "Board Summary",
+  "department": "finance",
+  "sensitivity": "restricted",
+  "allowed_roles": [
+    "executive"
+  ]
+}
