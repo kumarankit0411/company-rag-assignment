@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from doc_last_updated import finalize_doc_meta
 from dataset_content import (
     BOARD_SUMMARY_PDF_TEXT,
     CODE_OF_CONDUCT_SECTIONS,
@@ -24,7 +25,7 @@ DOCS = ROOT / "documents"
 
 
 def write_meta(path: Path, meta: dict) -> None:
-    path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(finalize_doc_meta(meta), indent=2), encoding="utf-8")
 
 
 def write_md(dept: str, filename: str, meta: dict, body: str) -> None:

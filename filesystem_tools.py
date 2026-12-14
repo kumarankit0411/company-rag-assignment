@@ -25,6 +25,7 @@ class DocumentMeta:
     sensitivity: str = "internal"
     topics: list[str] = field(default_factory=list)
     source_path: str = ""
+    last_updated: str = ""
 
     @classmethod
     def from_file(cls, path: Path, doc_id: str | None = None) -> DocumentMeta:
@@ -45,6 +46,7 @@ class DocumentMeta:
             sensitivity=data.get("sensitivity", "internal"),
             topics=normalize_topics(data.get("topics"), resolved_id),
             source_path=str(path),
+            last_updated=(data.get("last_updated") or "").strip(),
         )
 
 

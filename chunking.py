@@ -18,6 +18,7 @@ class Chunk:
     heading_path: str
     text: str
     source_path: str
+    last_updated: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -31,6 +32,7 @@ class Chunk:
             "heading_path": self.heading_path,
             "text": self.text,
             "source_path": self.source_path,
+            "last_updated": self.last_updated,
         }
 
 
@@ -59,6 +61,7 @@ def structure_aware_chunks(doc: LoadedDocument) -> list[Chunk]:
                 heading_path=heading_path_str(path_parts),
                 text=prefix + text,
                 source_path=meta.source_path,
+                last_updated=meta.last_updated,
             )
         )
     return chunks
@@ -90,6 +93,7 @@ def fixed_size_chunks(doc: LoadedDocument, size: int = 400, overlap: int = 80) -
                     heading_path="Fixed window",
                     text=piece,
                     source_path=meta.source_path,
+                    last_updated=meta.last_updated,
                 )
             )
             idx += 1

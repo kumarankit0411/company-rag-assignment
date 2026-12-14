@@ -36,10 +36,14 @@ Rules:
 def build_context_block(chunks: list[dict]) -> str:
     parts = []
     for i, ch in enumerate(chunks, start=1):
+        extra = ""
+        if ch.get("last_updated"):
+            extra = f"Last updated: {ch.get('last_updated')}\n"
         parts.append(
             f"[{i}] doc_id={ch.get('doc_id')} chunk_id={ch.get('chunk_id')}\n"
             f"Title: {ch.get('title')}\n"
             f"Section: {ch.get('heading_path')}\n"
+            f"{extra}"
             f"{ch.get('text', '')}"
         )
     return "\n\n---\n\n".join(parts)

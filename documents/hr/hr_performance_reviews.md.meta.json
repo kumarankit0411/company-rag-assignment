@@ -6,5 +6,6 @@
   "allowed_roles": [
     "manager",
     "executive"
-  ]
+  ],
+  "last_updated": "2024-12-01"
 }

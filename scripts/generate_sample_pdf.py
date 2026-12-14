@@ -59,7 +59,9 @@ def _simple_pdf_bytes(text: str) -> bytes:
 
 
 def generate_pdf(path: Path, meta: dict, text: str) -> None:
+    from doc_last_updated import finalize_doc_meta
+
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(_simple_pdf_bytes(text))
     meta_path = path.with_suffix(path.suffix + ".meta.json")
-    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    meta_path.write_text(json.dumps(finalize_doc_meta(meta), indent=2), encoding="utf-8")

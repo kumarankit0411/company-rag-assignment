@@ -57,6 +57,8 @@ def chunk_to_chroma_metadata(chunk: Chunk) -> dict[str, Any]:
         "topics_csv": ",".join(sorted(chunk.topics)),
         **_role_metadata_flags(chunk.allowed_roles),
     }
+    if chunk.last_updated:
+        meta["last_updated"] = chunk.last_updated
     return meta
 
 
@@ -137,6 +139,7 @@ class HybridIndex:
                     "heading_path": c.heading_path,
                     "allowed_roles": c.allowed_roles,
                     "topics_csv": ",".join(sorted(c.topics)),
+                    "last_updated": c.last_updated,
                     "tokens": self._tokenize(c.text),
                 }
             )
@@ -191,6 +194,7 @@ class HybridIndex:
                         "heading_path": row["heading_path"],
                         "allowed_roles_csv": ",".join(row.get("allowed_roles") or []),
                         "topics_csv": row.get("topics_csv", ""),
+                        "last_updated": row.get("last_updated", ""),
                         "text": row["text"],
                     },
                 )
@@ -226,7 +230,13 @@ class HybridIndex:
                     fused[cid]["semantic_score"] = score
                 else:
                     fused[cid]["keyword_score"] = score
-                for key in ("allowed_roles_csv", "department", "sensitivity", "topics_csv"):
+                for key in (
+                    "allowed_roles_csv",
+                    "department",
+                    "sensitivity",
+                    "topics_csv",
+                    "last_updated",
+                ):
                     if meta.get(key):
                         fused[cid][key] = meta[key]
 
