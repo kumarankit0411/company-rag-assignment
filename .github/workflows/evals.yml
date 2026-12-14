@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
+      # Match .env.example / local defaults (config.py falls back to these if unset).
+      OPENROUTER_MODEL: openai/gpt-4o-mini
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      TOP_K: "5"
       EMBEDDING_LOCAL_ONLY: "false"
       HF_HUB_OFFLINE: "0"
     steps:

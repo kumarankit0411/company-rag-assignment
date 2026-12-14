@@ -80,7 +80,8 @@ Metrics are written to `data/metrics/latest.json`. CI runs on every pull request
 
 1. Push this repo to GitHub (public).
 2. **Settings → Secrets and variables → Actions** → add `OPENROUTER_API_KEY` (same value as local `.env`) so CI runs **live** answer/latency checks.
-3. Without the secret, the workflow still passes using retrieval + permission-leak thresholds and mock answer scoring.
+3. `OPENROUTER_MODEL`, `EMBEDDING_MODEL`, and `TOP_K` are set in the workflow to match `.env.example`; you do not need secrets for those.
+4. Without `OPENROUTER_API_KEY`, the workflow still passes using retrieval + permission-leak thresholds and mock answer scoring.
 
 Workflow file: `.github/workflows/evals.yml` (triggers on `push` to `main`/`master` and on pull requests).
 
