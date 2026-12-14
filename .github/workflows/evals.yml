@@ -9,6 +9,9 @@ jobs:
   evals:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      EMBEDDING_LOCAL_ONLY: "false"
+      HF_HUB_OFFLINE: "0"
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +32,5 @@ jobs:
       - name: Run eval suite
         env:
           # Optional: add OPENROUTER_API_KEY in repo Settings → Secrets for live LLM + answer metrics.
-          # Without it, CI still enforces retrieval, permission leaks, and mock-path checks.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          EMBEDDING_LOCAL_ONLY: "false"
         run: python evals/run_evals.py --quiet
