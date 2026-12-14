@@ -61,8 +61,8 @@ def call_openrouter(prompt: str, system: str = SYSTEM_PROMPT) -> str:
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://github.com/rag-assignment",
-        "X-Title": "RAG Assignment QA",
+        "HTTP-Referer": "https://github.com/kumarankit0411/company-rag-assignment",
+        "X-Title": "Company RAG QA",
     }
     with httpx.Client(timeout=60.0) as client:
         r = client.post(

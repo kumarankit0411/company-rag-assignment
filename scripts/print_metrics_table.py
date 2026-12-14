@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print markdown metrics table for deliverable #4."""
+"""Print a markdown table from data/metrics/latest.json."""
 from __future__ import annotations
 
 import json

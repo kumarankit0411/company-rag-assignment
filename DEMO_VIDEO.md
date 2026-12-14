@@ -1,59 +1,44 @@
-# Demo video script (3–4 min)
+# Demo recording — commands
 
-Copy-paste commands from this file during recording. Run from the project root with venv active.
+Run from the repository root with the virtualenv active.
 
-## Pre-flight (before you hit record)
+## Setup
 
 ```bash
-cd /Users/ankitk/Desktop/projects/RAG_assignment
+cd company-rag-assignment
 source .venv/bin/activate
-```
-
-```bash
 python rag_pipeline.py --reset
 ```
 
-Confirm `.env` has `OPENROUTER_API_KEY` (do not show the key on screen).
+Ensure `OPENROUTER_API_KEY` is set in `.env` (do not display the key on camera).
 
 ---
 
-## 1. Same question — intern vs finance (~45–60s)
-
-**Intern — expect refusal, no citations, no revenue figures:**
+## 1. Same question — intern vs finance
 
 ```bash
 python qa_engine.py "What was Q3 revenue?" --role intern
 ```
 
-**Finance — expect cited answer with Q3 revenue:**
-
 ```bash
 python qa_engine.py "What was Q3 revenue?" --role finance
 ```
 
-**Say:** Access control runs inside retrieval; restricted chunks never reach the model.
-
 ---
 
-## 2. Cited answer + trace (~60–75s)
-
-**Employee question — expect `grounded: true` and citations:**
+## 2. Cited answer + trace
 
 ```bash
 python qa_engine.py "What is the daily meal limit when travelling?" --role employee
 ```
 
-Copy `trace_id` from the JSON output, then open the trace (replace `TR_XXXX`):
-
 ```bash
 cat data/traces/TR_XXXX.json | python -m json.tool
 ```
 
-Or open in the editor: `data/traces/TR_XXXX.json`
+Replace `TR_XXXX` with `trace_id` from the JSON output.
 
-**Point out in the trace:** `question`, `user_role`, `access_filter`, `retrieved_chunks` (scores), `prompt`, `latency`, `answer`, `citations`.
-
-**Optional — reuse an existing intern refusal trace:**
+Example refusal trace (intern Q3):
 
 ```bash
 cat data/traces/tr_0bee09.json | python -m json.tool
@@ -61,23 +46,17 @@ cat data/traces/tr_0bee09.json | python -m json.tool
 
 ---
 
-## 3. CI / eval failure (~60–75s)
+## 3. Eval / CI failure
 
-**Option A — show failure locally (quick, no push):**
-
-Temporarily break a threshold in `evals/run_evals.py` (e.g. set `recall_at_k` to `1.01`), then:
+Temporary threshold change in `evals/run_evals.py`, then:
 
 ```bash
 python evals/run_evals.py
 ```
 
-Expect exit code `1` and `THRESHOLD FAILURES:` on stderr. Revert the threshold change after recording.
+Or push a branch and show the failed **RAG Eval Suite** job on GitHub Actions.
 
-**Option B — show GitHub Actions (if repo is on GitHub):**
-
-Push a branch with the same threshold break (or `TOP_K = 0` in `config.py`), open a PR, show the red **RAG Eval Suite** job.
-
-**Healthy run for contrast (after revert):**
+Healthy run:
 
 ```bash
 python evals/run_evals.py --quiet
@@ -85,7 +64,7 @@ python evals/run_evals.py --quiet
 
 ---
 
-## 4. Metrics table (~30–45s)
+## 4. Metrics table
 
 ```bash
 python evals/run_evals.py
@@ -95,28 +74,6 @@ python evals/run_evals.py
 python scripts/print_metrics_table.py
 ```
 
-**Optional — show raw JSON:**
-
 ```bash
 cat data/metrics/latest.json | python -m json.tool
 ```
-
-**Call out:** recall@K, MRR, answer correctness, citation accuracy, faithfulness, permission leak rate, latency p50/p95.
-
----
-
-## Timing cheat sheet
-
-| Segment | Target |
-|---------|--------|
-| Intern vs finance | ~1 min |
-| Cited answer + trace | ~1 min |
-| Eval / CI failure | ~1 min |
-| Metrics table | ~30–45 s |
-
----
-
-## Do not show on screen
-
-- Contents of `.env` / API keys
-- Full scroll through all 30 eval cases (too slow)

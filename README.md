@@ -1,8 +1,8 @@
-# Company RAG Assignment
+# Company document RAG
 
-Production-style **hybrid RAG** over company documents: structure-aware chunking, **BM25 + vector** search with reciprocal rank fusion, **role-based retrieval filters**, **cited answers** via **OpenRouter**, full **tracing**, and a **CI eval suite**.
+Hybrid retrieval over internal documents: structure-aware chunking, **BM25 + vector** search with reciprocal rank fusion, **role-based retrieval filters**, **cited answers** via **OpenRouter**, request **tracing**, and a **CI eval suite**.
 
-## What you built (architecture)
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -25,22 +25,18 @@ flowchart LR
 ## Quick start
 
 ```bash
-cd RAG_assignment
+git clone https://github.com/kumarankit0411/company-rag-assignment.git
+cd company-rag-assignment
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # add OPENROUTER_API_KEY
+cp .env.example .env   # set OPENROUTER_API_KEY
 
-# 1) Generate / refresh the 30+ document dataset
 python scripts/bootstrap_dataset.py
-
-# 2) Build the hybrid index
 python rag_pipeline.py --reset
-
-# 3) Ask a question
 python qa_engine.py "What is the daily meal limit when travelling?" --role employee
 ```
 
-Progress steps print to **stderr** (spinner in interactive terminals). Use `--quiet` or pipe output for JSON only.
+Progress steps print to **stderr** in interactive terminals. Use `--quiet` for JSON only on stdout.
 
 ### Example JSON response
 
@@ -55,37 +51,30 @@ Progress steps print to **stderr** (spinner in interactive terminals). Use `--qu
 }
 ```
 
-Inspect a trace: `data/traces/<trace_id>.json` (retrieval scores, prompt, latencies).
+Traces: `data/traces/<trace_id>.json` (retrieval scores, prompt, latencies).
 
 ## Access control
 
-Each document has a sidecar `*.meta.json` with `allowed_roles`. **Missing metadata defaults to `executive` only** (most restrictive).
+Each document has a sidecar `*.meta.json` with `allowed_roles`. Missing metadata defaults to **`executive` only**.
 
-At query time, Chroma filters use per-role flags (`access_intern`, `access_finance`, …) so restricted chunks never enter the LLM context.
+Chroma filters use per-role flags (`access_intern`, `access_finance`, …) so restricted chunks are excluded before the LLM context is built.
 
-**Topic sufficiency (`topic_policy.py`):** chunks carry topic labels; for sensitive question types the engine requires a matching topic in retrieved context before calling the LLM (refusal if only tangentially related docs match).
+**Topic policy (`topic_policy.py`):** chunks carry topic labels. For some questions the engine requires a matching topic in retrieved context; otherwise it returns the standard refusal without calling the LLM.
 
 ## Eval suite
 
 ```bash
-python evals/run_evals.py --ingest    # rebuild index + run all cases
-python evals/run_evals.py --quiet     # metrics JSON only (e.g. CI)
+python evals/run_evals.py --ingest
+python evals/run_evals.py --quiet
 ```
 
-Progress prints to stderr (same as `qa_engine.py`).
-
-Metrics are written to `data/metrics/latest.json`. CI runs on every pull request (see `.github/workflows/evals.yml`).
+Metrics: `data/metrics/latest.json`. Workflow: `.github/workflows/evals.yml` (push to `main`/`master` and pull requests).
 
 ### GitHub Actions
 
-1. Push this repo to GitHub (public).
-2. **Settings → Secrets and variables → Actions** → add `OPENROUTER_API_KEY` (same value as local `.env`) so CI runs **live** answer/latency checks.
-3. `OPENROUTER_MODEL`, `EMBEDDING_MODEL`, and `TOP_K` are set in the workflow to match `.env.example`; you do not need secrets for those.
-4. Without `OPENROUTER_API_KEY`, the workflow still passes using retrieval + permission-leak thresholds and mock answer scoring.
-
-Workflow file: `.github/workflows/evals.yml` (triggers on `push` to `main`/`master` and on pull requests).
-
-To **demo CI failure**, temporarily lower a threshold in `evals/run_evals.py` or break retrieval (e.g. set `TOP_K=0` in config) and open a PR.
+- Set repository secret **`OPENROUTER_API_KEY`** for live LLM answer and latency checks.
+- `OPENROUTER_MODEL`, `EMBEDDING_MODEL`, and `TOP_K` are defined in the workflow (same defaults as `.env.example`).
+- Without the API key, CI still checks retrieval metrics, permission leaks, and mock-path answer scoring.
 
 ## Repository layout
 
@@ -104,27 +93,21 @@ To **demo CI failure**, temporarily lower a threshold in `evals/run_evals.py` or
 jupyter notebook notebooks/experiments.ipynb
 ```
 
-## Performance table
-
-After evals:
+## Performance metrics
 
 ```bash
+python evals/run_evals.py
 python scripts/print_metrics_table.py
 ```
 
-Or read `data/metrics/latest.json` after `evals/run_evals.py`.
+See also `data/metrics/METRICS.md`.
 
-## Demo video checklist (3–4 min)
+## Demo recording
 
-**Copy-paste commands:** see [DEMO_VIDEO.md](DEMO_VIDEO.md).
-
-1. Same question (`What was Q3 revenue?`) as **intern** (refusal) vs **finance** (cited answer).
-2. Show cited answer + open matching `data/traces/*.json`.
-3. Break a threshold on a branch → show GitHub Actions fail.
-4. Show metrics table from `print_metrics_table.py`.
+Command reference: [DEMO_VIDEO.md](DEMO_VIDEO.md).
 
 ## Environment variables
 
-See `.env.example`: `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `EMBEDDING_MODEL`, `TOP_K`.
+See `.env.example`: `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `EMBEDDING_MODEL`, `TOP_K`, `EMBEDDING_LOCAL_ONLY`.
 
-**Embedding model / Hugging Face:** By default `EMBEDDING_LOCAL_ONLY=true` loads `all-MiniLM-L6-v2` from `~/.cache/huggingface/` with no Hub requests. The first time on a machine it may download once; after that, `qa_engine.py` should start quietly. To force allowing Hub access (e.g. new machine), set `EMBEDDING_LOCAL_ONLY=false`.
+With `EMBEDDING_LOCAL_ONLY=true` (default), the embedder loads from the local Hugging Face cache when available; set `EMBEDDING_LOCAL_ONLY=false` to allow Hub download on a new machine.

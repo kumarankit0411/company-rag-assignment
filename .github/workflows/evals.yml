@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      # Match .env.example / local defaults (config.py falls back to these if unset).
       OPENROUTER_MODEL: openai/gpt-4o-mini
       EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
       TOP_K: "5"
@@ -35,6 +34,5 @@ jobs:
 
       - name: Run eval suite
         env:
-          # Optional: add OPENROUTER_API_KEY in repo Settings → Secrets for live LLM + answer metrics.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python evals/run_evals.py --quiet

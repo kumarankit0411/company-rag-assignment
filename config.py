@@ -42,7 +42,7 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
 
-# Default access when metadata is missing (most restrictive per assignment)
+# Default access when document metadata omits allowed_roles
 DEFAULT_ALLOWED_ROLES: list[str] = ["executive"]
 
 # All roles used in the dataset / evals

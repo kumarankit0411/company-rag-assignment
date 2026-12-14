@@ -1,6 +1,5 @@
 """
-File-system document loaders (Milestone 1 style).
-Supports PDF, DOCX, TXT, and Markdown from a folder tree.
+Load PDF, DOCX, TXT, and Markdown from a folder tree.
 """
 from __future__ import annotations
 
