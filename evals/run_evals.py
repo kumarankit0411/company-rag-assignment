@@ -25,7 +25,7 @@ METRICS_PATH = ROOT / "data" / "metrics" / "latest.json"
 THRESHOLDS = {
     "recall_at_k": 0.72,
     "mrr": 0.65,
-    "answer_correctness": 1.01,
+    "answer_correctness": 0.70,
     "citation_accuracy": 0.65,
     "faithfulness": 0.70,
     "permission_leak_rate": 0.0,  # any leak fails
